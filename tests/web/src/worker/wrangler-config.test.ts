@@ -128,7 +128,10 @@ describe("apps/web wrangler config", () => {
     });
     expect(config.hyperdrive[0].binding).toBe("HYPERDRIVE");
     // the note-attachments queue's drain (worker/cleanup.ts)
-    expect(config.triggers).toEqual({ crons: ["*/10 * * * *"] });
+    // No Cron Trigger: the clean-up runs on TickerDO's alarm (worker/ticker.ts).
+    expect(config.triggers).toEqual({ crons: [] });
+    expect(config.durable_objects).toEqual({ bindings: [{ name: "TICKER", class_name: "TickerDO" }] });
+    expect(config.migrations).toEqual([{ tag: "ticker-v1", new_sqlite_classes: ["TickerDO"] }]);
   });
 
   it("never carries a secret as a var", () => {
