@@ -2,7 +2,7 @@
 
 A test package at `tests/web`. Its lane runs the suite before it builds.
 
-## Suites (44)
+## Suites (45)
 
 - `validateSql.test.ts`
 - `addNoteToContact.test.ts`
@@ -47,4 +47,5 @@ A test package at `tests/web`. Its lane runs the suite before it builds.
 - `functions-fetch.test.ts`
 - `request-postgres.test.ts`
 - `routes.test.ts`
+- `ticker.test.ts`
 - `wrangler-config.test.ts`
