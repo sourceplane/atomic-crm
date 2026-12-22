@@ -23,11 +23,18 @@
     "run_worker_first": ["/functions/*", "/api/*"]
   },
   "observability": { "enabled": true },
-  // Drains the queue of note attachments to delete (worker/cleanup.ts), which
-  // upstream's database webhook did through pg_net. One trigger per Worker.
+  // NO Cron Trigger. Workers Free allows five per ACCOUNT, across every Worker
+  // and environment, and this template deploys stage and prod: one trigger was
+  // two of the five. The job runs on TickerDO's alarm instead (worker/ticker.ts, every ten minutes). The empty
+  // list is explicit so a deploy removes the trigger an older version
+  // registered.
   "triggers": {
-    "crons": ["*/10 * * * *"]
+    "crons": []
   },
+  "durable_objects": {
+    "bindings": [{ "name": "TICKER", "class_name": "TickerDO" }]
+  },
+  "migrations": [{ "tag": "ticker-v1", "new_sqlite_classes": ["TickerDO"] }],
   // The Supabase project: what the browser signs in to and reads through
   // (vite.config.ts inlines both into the build from here), and what the
   // functions call. The anon key is the project's publishable key.

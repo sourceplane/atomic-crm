@@ -14,14 +14,11 @@ Built by the turbo pipeline from `apps/web` and deployed with wrangler.
 | Binding      | Kind                         | Source                                       |
 | ------------ | ---------------------------- | -------------------------------------------- |
 | `HYPERDRIVE` | Hyperdrive (pooled Postgres) | `hyperdrive_id` from `cloudflare-hyperdrive` |
+| `TICKER`     | Durable Object               | class `TickerDO`                             |
 | `ASSETS`     | Static assets                | `dist`                                       |
 
 Identifiers marked _from_ a component are filled in at deploy time from
 that component's published outputs for the environment being deployed.
-
-## Scheduled triggers
-
-- `*/10 * * * *`
 
 ## Variables
 

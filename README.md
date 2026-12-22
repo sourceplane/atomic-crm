@@ -24,7 +24,8 @@ runtime and a fresh, unattended deployment force: the edge functions run on
 the Worker through a two-function Deno shim, opening a Postgres client per
 request through Hyperdrive; the Supabase client sends function calls to the
 Worker; the note-attachments webhook upstream fires through `pg_net` becomes
-a queue the Worker's Cron Trigger drains; and each project is created with
+a queue the Worker drains every ten minutes on a Durable Object alarm (no
+Cron Trigger, so it spends none of the free plan's five per account); and each project is created with
 its Auth pointed at the Worker, so the first account to sign up becomes the
 CRM's administrator with no SMTP server. What the baseline adds is
 everything needed to make a copy of it somebody else's — built the way
@@ -85,7 +86,7 @@ brokers Postmark, so the card asks for no Postmark key.
 |---|---|
 | The app (React-Admin, upstream's `src/`) | `apps/web/src` |
 | The edge functions, as the Worker's routes | `apps/web/worker/functions`, routed by `apps/web/worker/index.ts` |
-| The attachments queue's drain (Cron Trigger) | `apps/web/worker/cleanup.ts` |
+| The attachments queue's drain (`TickerDO` alarm, every ten minutes) | `apps/web/worker/cleanup.ts`, `apps/web/worker/ticker.ts` |
 | The Worker's config | `apps/web/wrangler.template.jsonc` (rendered to `wrangler.jsonc`) |
 | Upstream's FakeRest demo | `apps/web/demo` |
 | The schema | `packages/db/src/migrations` — upstream's history, its seed, the port's outbox |
